@@ -1,10 +1,10 @@
 Eco_meanD <- function(x, weights = NULL, center = mean, na.rm = FALSE) {
   
-  # 1. The Core Math Machine 
+
   core_calc <- function(v) {
     if (na.rm) v <- na.omit(v)
     
-    #find the center point using do.call
+  
     if (is.function(center)) {
       if (is.null(weights)) {
         center_val <- center(v)
@@ -16,7 +16,7 @@ Eco_meanD <- function(x, weights = NULL, center = mean, na.rm = FALSE) {
       center_val <- center
     }
     
-    # Calculate Deviation
+
     if (!is.null(weights)) {
       z <- .NormWeights(v, weights, na.rm = na.rm, zero.rm = TRUE)
       res <- sum(abs(z$x - center_val) * z$weights) / z$wsum
@@ -26,7 +26,7 @@ Eco_meanD <- function(x, weights = NULL, center = mean, na.rm = FALSE) {
     return(res)
   }
   
-  # 2. The Data Router 
+ 
   if (is.data.frame(x)) {
     numeric_cols <- sapply(x, is.numeric)
     return(sapply(x[, numeric_cols, drop = FALSE], core_calc))
